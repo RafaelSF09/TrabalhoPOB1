@@ -1,4 +1,4 @@
-package utils;
+package ordenacoes.arquivo;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;

@@ -1,4 +1,4 @@
-package utils;
+package ordenacoes.arquivo;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;
@@ -97,9 +97,46 @@ public class Arquivo
     //.............................................................................
     /*
 
-    insira aqui os m�todos de Ordena��o;
+    insira aqui os m�todos de Ordena��o;*/
 
-    */
+    public void ShellSort()
+    {
+
+        int dist = 1;
+        int i, pos;
+        int tl = filesize();
+        Registro auxReg = null;
+        Registro posReg = null;
+        while(dist < tl)
+            dist = 3 * dist + 1;
+        dist = dist/3;
+        while(dist > 0)
+        {
+            i = dist;
+            pos = i;
+            while(i < tl)
+            {
+                seekArq(i);
+                auxReg.leDoArq(arquivo);
+                seekArq(pos-dist);
+                if (pos-dist > 0)
+                    posReg.leDoArq(arquivo);
+                while(pos > 0 && auxReg.getNome().compareToIgnoreCase(posReg.getNome()) < 0)
+                {
+                    seekArq(pos);
+                    posReg.gravaNoArq(arquivo);
+                    seekArq(pos-dist);
+                    auxReg.gravaNoArq(arquivo);
+                    pos = pos-dist;
+                }
+                //vet[pos] = aux;
+                i++;
+            }
+            dist = dist/3;
+        }
+    }
+
+
     public void executa()
     {
         leArq();
