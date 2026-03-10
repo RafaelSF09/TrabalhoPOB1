@@ -118,18 +118,24 @@ public class Arquivo
             {
                 seekArq(i);
                 auxReg.leDoArq(arquivo);
-                seekArq(pos-dist);
                 if (pos-dist > 0)
+                {
+                    seekArq(pos - dist);
                     posReg.leDoArq(arquivo);
+                }
                 while(pos > 0 && auxReg.getNome().compareToIgnoreCase(posReg.getNome()) < 0)
                 {
                     seekArq(pos);
                     posReg.gravaNoArq(arquivo);
-                    seekArq(pos-dist);
-                    auxReg.gravaNoArq(arquivo);
                     pos = pos-dist;
+                    if (pos-dist > 0)
+                    {
+                        seekArq(pos - dist);
+                        posReg.leDoArq(arquivo);
+                    }
                 }
-                //vet[pos] = aux;
+                seekArq(pos);
+                auxReg.gravaNoArq(arquivo);
                 i++;
             }
             dist = dist/3;
